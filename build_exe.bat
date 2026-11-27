@@ -12,7 +12,7 @@ pip install pyinstaller
 
 echo.
 echo Dang dong goi stock_tool.py thanh file .exe...
-pyinstaller --onefile --noconsole stock_tool.py
+pyinstaller --onefile --console stock_tool.py
 
 echo.
 echo XONG! File .exe nam o: dist\stock_tool.exe
