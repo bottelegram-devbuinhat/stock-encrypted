@@ -1,23 +1,30 @@
-# Build .exe (Windows) — tu dong moi khi push
+# Build .exe (Windows) — tự động mỗi khi push
+
 name: Build .exe (Windows)
+
 on:
   push:
     branches: [main]
   workflow_dispatch:
+
 jobs:
   build:
     runs-on: windows-latest
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
+
       - name: Setup Python 3.11
         uses: actions/setup-python@v5
         with:
           python-version: "3.11"
+
       - name: Install dependencies
         run: pip install cryptography pyinstaller
+
       - name: Build .exe with PyInstaller
-        run: pyinstaller --onefile --noconsole stock_tool.py
+        run: pyinstaller --onefile --console stock_tool.py
+
       - name: Upload .exe artifact
         uses: actions/upload-artifact@v4
         with:
