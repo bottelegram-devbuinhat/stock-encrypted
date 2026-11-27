@@ -305,7 +305,8 @@ def hien_thi_ket_qua(ket_qua):
     for acc in hien:
         # Mã acc luôn ở cột đầu tiên, in đậm (nếu terminal hỗ trợ ANSI)
         # để dễ nhìn và dễ copy.
-        print(f"{_in_dam(f'{str(acc.get('code', '')):<10}')} | "
+        ma = str(acc.get('code', ''))
+        print(f"{_in_dam(f'{ma:<10}')} | "
               f"{str(acc.get('kind', '')):<7} | "
               f"{_cat(acc.get('rank', ''), 12):<12} | "
               f"{dinh_dang_gia(acc.get('price', 0)):>10} | "
